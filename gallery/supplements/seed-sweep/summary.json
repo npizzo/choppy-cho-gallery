@@ -20,13 +20,33 @@
       "id": "strong_ak001",
       "ak": 0.01,
       "seed_rms_m_s": 0.05,
-      "state": "not_complete"
+      "state": "complete",
+      "native_signature": "4e6e1b27d149723e577815e12bd504297c1f7200037b9913208e18211b6875d3",
+      "mass_relative_error": 6.661338147750939e-16,
+      "final_metrics": {
+        "mean_depth_cm": 4.947844717908157,
+        "z50_depth_cm": 4.4853945578694026,
+        "z90_depth_cm": 9.971005914843914,
+        "z99_depth_cm": 11.791557645171755,
+        "w_rms_cm_s": 0.608915258474539,
+        "w_max_cm_s": 5.221661552786827
+      }
     },
     {
       "id": "strong_ak010",
       "ak": 0.1,
       "seed_rms_m_s": 0.05,
-      "state": "not_complete"
+      "state": "complete",
+      "native_signature": "cd6bba477644fd4ff0881bf4fbdb9fbe810ff2364b2bab37e6e52eaeb52c13c2",
+      "mass_relative_error": 6.661338147750939e-16,
+      "final_metrics": {
+        "mean_depth_cm": 5.10597878965723,
+        "z50_depth_cm": 4.708042244748975,
+        "z90_depth_cm": 10.081287481299544,
+        "z99_depth_cm": 11.802598370819787,
+        "w_rms_cm_s": 0.6172344146281578,
+        "w_max_cm_s": 4.2394425719976425
+      }
     },
     {
       "id": "strong_ak020",
@@ -64,7 +84,17 @@
       "id": "weak_ak010",
       "ak": 0.1,
       "seed_rms_m_s": 0.0005,
-      "state": "not_complete"
+      "state": "complete",
+      "native_signature": "4e6a5237f7e7275963ee672c6a3dc0f4bc388e38a9bc230d05f0c2e07666fbe1",
+      "mass_relative_error": 5.551115123125783e-16,
+      "final_metrics": {
+        "mean_depth_cm": 4.009239593320796,
+        "z50_depth_cm": 3.5379474187834727,
+        "z90_depth_cm": 8.049174433819436,
+        "z99_depth_cm": 11.395719943339685,
+        "w_rms_cm_s": 0.5982971433586647,
+        "w_max_cm_s": 4.95433434844017
+      }
     },
     {
       "id": "weak_ak020",
@@ -83,7 +113,7 @@
       }
     }
   ],
-  "complete": false,
+  "complete": true,
   "grid": [
     33,
     65,
@@ -97,5 +127,5 @@
     "Late z99 limited by 12 cm tank bottom.",
     "Dye is an offline replay; increased 0.02 s saved-current cadence does not establish spatial convergence."
   ],
-  "plot_sha256": "5aa96c542fa6fb571cbee0afdb691f01a52f7b938e6dba8569b612cb041b5690"
+  "plot_sha256": "0ba623c1925d8bf7653c50bcb41caca9cad2f955f01e9c54618d8d014df9867d"
 }
