@@ -28,7 +28,17 @@
       "id": "weak_nowave",
       "ak": 0.0,
       "seed_rms_m_s": 0.0005,
-      "state": "not_complete"
+      "state": "complete",
+      "native_signature": "752096331b672eca07f91c07e659593261aa7b1ff7a698d265f1b2cd3b6cec92",
+      "mass_relative_error": 2.220446049250313e-16,
+      "final_metrics": {
+        "mean_depth_cm": 0.20177144201780678,
+        "z50_depth_cm": 0.16867010207689145,
+        "z90_depth_cm": 0.41713763731795594,
+        "z99_depth_cm": 0.6754517785140293,
+        "w_rms_cm_s": 0.017007042857244414,
+        "w_max_cm_s": 0.07171279285103083
+      }
     },
     {
       "id": "weak_ak010",
@@ -57,5 +67,5 @@
     "Late z99 limited by 12 cm tank bottom.",
     "Dye is an offline replay; increased 0.02 s saved-current cadence does not establish spatial convergence."
   ],
-  "plot_sha256": "bcc5cc41692969e0c3c681cd26f82546d458f74e481eece29db85dcde338f1c5"
+  "plot_sha256": "1ec0b4eeb942ee328e26ec75838ae05c5fc70010ec942f115dd396d3e43a39a8"
 }
