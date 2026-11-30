@@ -32,7 +32,17 @@
       "id": "strong_ak020",
       "ak": 0.2,
       "seed_rms_m_s": 0.05,
-      "state": "not_complete"
+      "state": "complete",
+      "native_signature": "2a5f31367389f08a11f81beb207dda6a29b158468fa4ca23373c896106adfdd5",
+      "mass_relative_error": 6.661338147750939e-16,
+      "final_metrics": {
+        "mean_depth_cm": 5.189914435177315,
+        "z50_depth_cm": 4.835837571111098,
+        "z90_depth_cm": 10.122805724288705,
+        "z99_depth_cm": 11.807385679437925,
+        "w_rms_cm_s": 0.66158178551974,
+        "w_max_cm_s": 5.488574877381325
+      }
     },
     {
       "id": "weak_nowave",
@@ -60,7 +70,17 @@
       "id": "weak_ak020",
       "ak": 0.2,
       "seed_rms_m_s": 0.0005,
-      "state": "not_complete"
+      "state": "complete",
+      "native_signature": "d5ea2427321e05b9197298e9e8ab4aa8ce740662953aec73f5c871f5f03bc127",
+      "mass_relative_error": 6.661338147750939e-16,
+      "final_metrics": {
+        "mean_depth_cm": 4.425051726036374,
+        "z50_depth_cm": 4.015156243913229,
+        "z90_depth_cm": 8.719216847588381,
+        "z99_depth_cm": 11.543350885352151,
+        "w_rms_cm_s": 0.6257686546100139,
+        "w_max_cm_s": 4.761296510696411
+      }
     }
   ],
   "complete": false,
@@ -77,5 +97,5 @@
     "Late z99 limited by 12 cm tank bottom.",
     "Dye is an offline replay; increased 0.02 s saved-current cadence does not establish spatial convergence."
   ],
-  "plot_sha256": "57469d657f48c247abbedf33c0b46a4b53412b379f5440058866f4a04253b8c1"
+  "plot_sha256": "5aa96c542fa6fb571cbee0afdb691f01a52f7b938e6dba8569b612cb041b5690"
 }
