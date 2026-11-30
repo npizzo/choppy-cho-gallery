@@ -1,0 +1,61 @@
+{
+  "cases": [
+    {
+      "id": "strong_nowave",
+      "ak": 0.0,
+      "seed_rms_m_s": 0.05,
+      "state": "not_complete"
+    },
+    {
+      "id": "strong_ak001",
+      "ak": 0.01,
+      "seed_rms_m_s": 0.05,
+      "state": "not_complete"
+    },
+    {
+      "id": "strong_ak010",
+      "ak": 0.1,
+      "seed_rms_m_s": 0.05,
+      "state": "not_complete"
+    },
+    {
+      "id": "strong_ak020",
+      "ak": 0.2,
+      "seed_rms_m_s": 0.05,
+      "state": "not_complete"
+    },
+    {
+      "id": "weak_nowave",
+      "ak": 0.0,
+      "seed_rms_m_s": 0.0005,
+      "state": "not_complete"
+    },
+    {
+      "id": "weak_ak010",
+      "ak": 0.1,
+      "seed_rms_m_s": 0.0005,
+      "state": "not_complete"
+    },
+    {
+      "id": "weak_ak020",
+      "ak": 0.2,
+      "seed_rms_m_s": 0.0005,
+      "state": "not_complete"
+    }
+  ],
+  "complete": false,
+  "grid": [
+    33,
+    65,
+    48
+  ],
+  "duration_s": 30.0,
+  "cho_enabled": false,
+  "caveats": [
+    "Coarse exploratory comparison, not a converged DNS or a quantitative laboratory reproduction.",
+    "Large initial disturbances retained only in the strong branch.",
+    "Late z99 limited by 12 cm tank bottom.",
+    "Dye is an offline replay; increased 0.02 s saved-current cadence does not establish spatial convergence."
+  ],
+  "plot_sha256": "bcc5cc41692969e0c3c681cd26f82546d458f74e481eece29db85dcde338f1c5"
+}
