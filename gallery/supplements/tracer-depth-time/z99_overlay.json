@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "source_csv_sha256": "366becb5c8913357c7a94c75a86fa2370186c4ee89cbe853cde4c47cdfce7cdb",
+  "physical_interval_s": [
+    0,
+    30
+  ],
+  "quantity": "z99: depth above which 99 percent of tracer inventory resides",
+  "units": "cm, z positive upward",
+  "line_styles": {
+    "ak10": "solid blue",
+    "ak20": "dashed orange"
+  },
+  "maximum_additional_ak20_penetration_cm": 0.24696030396026103,
+  "time_of_maximum_difference_s": 15.699999999998838,
+  "final_z99_cm": {
+    "ak10": -11.778281960483886,
+    "ak20": -11.852113468297572
+  },
+  "interpolation": "none beyond the z99 reconstruction already documented in tracer_depth_time.json",
+  "tank_depth_cm": 12,
+  "simulation_rerun": false
+}

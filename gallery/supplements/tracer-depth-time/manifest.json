@@ -1,12 +1,14 @@
 {
   "schema_version": 1,
   "complete": true,
-  "updated_at_utc": "2026-11-30T15:17:17.534694+00:00",
+  "updated_at_utc": "2026-11-30T15:29:31.125086+00:00",
   "sha256": {
     "tracer_depth_time.png": "2346792786592ce53192f1aceb8a9a2b436ce3b1dfc2fe2ec5a23d90dec4bca7",
     "tracer_depth_time.json": "cff2a042b04e914ae97f8fb57c7cb410c03b0d577418a7fed29f192331ad343f",
     "ak10_depth_time.csv": "5574c71abb60b32a8645229193355f22708027e459d4802c1791bfd02029cb27",
     "ak20_depth_time.csv": "19c3184b5c8ce78d9b32f8d02fea8c37640a103bc4bfdfea4a0314b083ad590c",
-    "z99_comparison.csv": "366becb5c8913357c7a94c75a86fa2370186c4ee89cbe853cde4c47cdfce7cdb"
+    "z99_comparison.csv": "366becb5c8913357c7a94c75a86fa2370186c4ee89cbe853cde4c47cdfce7cdb",
+    "z99_overlay.png": "e2c0f6fe285d11fe1e176917a038e1d2a4a8493ea92888e631ff7a0fdcc5b612",
+    "z99_overlay.json": "75d3b9abdd62fe72931051cc680c5b1a8e66b3054308a98a2663d1646c9cfe46"
   }
 }
