@@ -1,0 +1,72 @@
+{
+  "complete": true,
+  "physical_interval_s": [
+    0,
+    30
+  ],
+  "quantity": "Horizontally averaged tracer concentration versus depth and time",
+  "normalization": "c/c0; identical initial top-cell concentration and tracer inventory",
+  "diffusivity_m2_s": 1e-07,
+  "color_scale": {
+    "type": "c/(c+knee), normalized over 0<=c/c0<=1",
+    "knee": 0.001663217944921236,
+    "limits": [
+      0,
+      1
+    ],
+    "shared_across_cases": true,
+    "clipping": false
+  },
+  "z99_definition": "Integral from z99 to 0 of horizontally averaged concentration = 0.99 times total column inventory",
+  "z99_reconstruction": "Exact integral of piecewise-constant finite-volume mean concentration; interpolated within the crossing cell",
+  "cases": {
+    "ak10": {
+      "ak": 0.1,
+      "profile_sha256": "3739a0340c9ae793a0e3be65762e2f9d31fee4cf261b698efbc90ca19926d53a",
+      "report_sha256": "93a9b5e141d79575f029026c910d43567f947f9d6166ad8c94f891ee1bff62fd",
+      "native_signature": "35e5396a23eb892217282ad3d51f297d63225e2da5762ff950f924f9cdc6cf2e",
+      "inventory_m": 0.0001995861533905483,
+      "max_relative_inventory_error": 2.220446049250313e-16,
+      "z99_integral_max_error": 3.3306690738754696e-16,
+      "z99_cm_at_0_5_10_15_20_25_30_s": [
+        -0.01975902918566428,
+        -9.181307586419937,
+        -10.850980640860246,
+        -11.372105324721947,
+        -11.592155597897914,
+        -11.727044926544025,
+        -11.778281960483886
+      ],
+      "concentration_range": [
+        0.0,
+        1.0
+      ]
+    },
+    "ak20": {
+      "ak": 0.2,
+      "profile_sha256": "d6189968e5d840439a3e7b93b7178e6009d1d6a1eb5a37ca02f3c781fe4172f4",
+      "report_sha256": "e58627d20044cbe6cb4755bd16522edd57d88974f468f50b41946f9703ff3ef7",
+      "native_signature": "2101606d4174b94f68a610a3add8a923f9a70ee1eb293ca84e20af702cae8067",
+      "inventory_m": 0.0001995861533905483,
+      "max_relative_inventory_error": 2.220446049250313e-16,
+      "z99_integral_max_error": 3.3306690738754696e-16,
+      "z99_cm_at_0_5_10_15_20_25_30_s": [
+        -0.01975902918566428,
+        -9.211309113186989,
+        -10.97198397198624,
+        -11.61643932217356,
+        -11.79099201692925,
+        -11.836188574825652,
+        -11.852113468297572
+      ],
+      "concentration_range": [
+        0.0,
+        1.0
+      ]
+    }
+  },
+  "grid_sha256": "8ab9d0b94ce7a7fde2fb00f3cf678738d5017f7f7e0573ee545dc239195d3ec0",
+  "reference": "Wagner et al. (2023), figure 8 and equation 3.14",
+  "reference_url": "https://doi.org/10.1017/jfm.2023.920",
+  "scope": "Existing offline passive-tracer replay through saved Lagrangian-mean currents; no simulation rerun. Saved-current cadence (0.1 s) and spatial numerical diffusion limit small-scale interpretation. Cho does not feed back into the currents. Elapsed time starts from the pre-aged wind-drift state; this is not an experimental time alignment."
+}
