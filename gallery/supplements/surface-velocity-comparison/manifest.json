@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "complete": true,
+  "updated_at_utc": "2026-11-30T04:05:30.366204+00:00",
+  "sha256": {
+    "surfaces_and_velocity.mp4": "75cbfe1add32fcce3e14095c2fe6d7d7cfefe501c24ee842453dd4b203857d62",
+    "surfaces_and_velocity.png": "a45136b8ec8bf2745a50962cc9e98bfa4dac538976701b5d9735b59e6d023557",
+    "surfaces_and_velocity.json": "63fa24a8e7d8581d4dd2c949dbd2fc457014e00738879119b8d67b8532b47417",
+    "surfaces_and_velocity.verified.json": "ca348dc1b856b655e6b36e83a67c51b2d1fd2162b21b740e1c96a1a04ea70bfe"
+  }
+}

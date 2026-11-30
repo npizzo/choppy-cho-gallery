@@ -1,0 +1,59 @@
+{
+  "quantity": "paired_parent_plus_cho_and_Lagrangian_mean_x_velocity",
+  "physical_interval_s": [
+    0.0,
+    30.0
+  ],
+  "physical_playback_speed": 0.2,
+  "fps": 20,
+  "video_frame_count": 3001,
+  "encoded_duration_s": 150.05,
+  "layout": "2 by 2; ak=.1 left, ak=.2 right; parent+Cho above, along-wind velocity below",
+  "cho_damping_multiplier": 2.4,
+  "current": {
+    "field": "UL_u",
+    "definition": "Wave-averaged Lagrangian-mean x velocity, including its mean; not wave-orbital velocity",
+    "units": "cm/s",
+    "color_scale": "fixed shared asinh, centered on zero",
+    "linear_width_cm_s": 5.0,
+    "color_limits_cm_s": [
+      -45.0,
+      45.0
+    ],
+    "colors_clipped": false,
+    "color_scale_audit": {
+      "ak10": {
+        "minimum_cm_s": -24.910154342651367,
+        "maximum_cm_s": 42.184906005859375,
+        "fraction_outside_scale": 0.0
+      },
+      "ak20": {
+        "minimum_cm_s": -23.96879768371582,
+        "maximum_cm_s": 42.184906005859375,
+        "fraction_outside_scale": 0.0
+      }
+    },
+    "depth_exaggeration": 2,
+    "display_depth_m": 0.12,
+    "spatial_stride": 1,
+    "cell_centering": "Average adjacent periodic x faces",
+    "spatial_smoothing": false,
+    "temporal_display": "Saved 0.1 s current states held between output frames; surface frames every 0.01 s",
+    "simulation_rerun": false,
+    "scope": "Existing saved currents; Cho does not feed back into the current"
+  },
+  "reference_url": "https://doi.org/10.1017/jfm.2023.920",
+  "source_hashes": {
+    "ak10": {
+      "velocity_snapshot_sha256": "e730b125ec23634e9348e685b9d5fab37916db67b1ab17682481613da2e8af59",
+      "surface_movie_sha256": "42cb51652d9c55e9b87b3d8802188e94b66a658c847d1db29437e1563c7b9eba"
+    },
+    "ak20": {
+      "velocity_snapshot_sha256": "a13b144eefdb9773cb4275d5ec2907c38a6b17f3765b57b63efd5b28ff1d5063",
+      "surface_movie_sha256": "c50529db95fd3d5ea94b01c29f15309e995780f549e7cef6dd92f92d5b7d5906"
+    }
+  },
+  "render_complete": true,
+  "declared_interval_complete": true,
+  "full_saved_interval": true
+}

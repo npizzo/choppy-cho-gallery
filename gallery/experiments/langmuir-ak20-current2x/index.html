@@ -13,6 +13,16 @@
 <p><a href="../../supplements/surface-tracer-comparison/surfaces_and_tracers.mp4">Download the four-panel movie</a> · <a href="../../supplements/surface-tracer-comparison/surfaces_and_tracers.json">Rendering details</a> · <a href="../../supplements/surface-tracer-comparison/tracer_validation.json">Tracer checks</a></p>
 </section>
 <!-- surface-tracer:end -->
+<!-- surface-velocity:start -->
+<section id="surface-velocity-comparison">
+<h2>Waves and along-wind currents · ak = 0.1 versus 0.2</h2>
+<p>Four synchronized panels over 0–30 s: parent + Cho surfaces above and Lagrangian-mean x velocity below. ak = 0.1 is on the left; ak = 0.2 is on the right. Both use 2.4× Cho damping and play at 0.2× speed.</p>
+<video style="max-height:none" controls playsinline preload="metadata" poster="../../supplements/surface-velocity-comparison/surfaces_and_velocity.png"><source src="../../supplements/surface-velocity-comparison/surfaces_and_velocity.mp4" type="video/mp4"></video>
+<p>Red indicates flow in the positive x direction; blue indicates reverse flow. Both current panels share one fixed nonlinear color scale in cm/s throughout. It preserves the early velocity extremes while revealing weaker mixed currents later, without clipping or frame-by-frame rescaling. The full 12 cm water depth is shown, enlarged vertically 2×.</p>
+<details><summary>Velocity definition and rendering</summary><p>Following the x-momentum visualization in <a href="https://doi.org/10.1017/jfm.2023.920">Wagner et al. (2023), figure 7(a)</a>, the lower panels show the wave-averaged Lagrangian-mean velocity u<sup>L</sup> on the top and two side faces. The mean current is retained. This is not the instantaneous orbital velocity or a velocity anomaly.</p><p>These are the existing saved current fields; no simulation was rerun. Adjacent staggered x faces are averaged to cell centers, and every saved spatial cell is displayed. Current snapshots are held between their 0.1 s outputs; the blue surfaces retain their 0.01 s cadence. The color mapping is asinh(u/5 cm s⁻¹), centered on zero with common fixed limits. Cho does not feed back into the current. Time is elapsed simulation time, starting from the pre-aged wind-drift state.</p></details>
+<p><a href="../../supplements/surface-velocity-comparison/surfaces_and_velocity.mp4">Download the four-panel movie</a> · <a href="../../supplements/surface-velocity-comparison/surfaces_and_velocity.json">Rendering details</a></p>
+</section>
+<!-- surface-velocity:end -->
 <!-- steepness-first10:start -->
 <section id="steepness-first10" data-paired-surfaces>
 <style>#steepness-first10 .steepness-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}#steepness-first10 video{width:100%;height:auto}#steepness-first10 button{padding:8px 12px;cursor:pointer}@media(max-width:760px){#steepness-first10 .steepness-pair{grid-template-columns:1fr}}</style>
