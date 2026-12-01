@@ -1,0 +1,19 @@
+from pathlib import Path
+import json,sys,re,html
+START='<!-- weak-fine-cho:start -->';END='<!-- weak-fine-cho:end -->'
+def apply(root):
+ root=Path(root);base=root/'supplements/weak-fine-cho'
+ if not (base/'summary.json').exists():return
+ m=json.loads((base/'summary.json').read_text());sections=[]
+ for name,title in [('surfaces_and_tracers','Parent + Cho and tracer'),('surfaces_and_velocity','Parent + Cho and x velocity')]:
+  if (base/(name+'.mp4')).exists():sections.append(f'<h2>{title}</h2><video controls preload="metadata" poster="../../supplements/weak-fine-cho/{name}.png" src="../../supplements/weak-fine-cho/{name}.mp4"></video>')
+ for name,title in [('z99_comparison','99% dye depth'),('tracer_depth_time','Tracer concentration and 99% dye lines')]:
+  if (base/(name+'.png')).exists():sections.append(f'<h2>{title}</h2><img src="../../supplements/weak-fine-cho/{name}.png" alt="{title}">')
+ rows=''.join(f'<tr><td>{c["ak"]:g}</td><td>{html.escape(c["state"])}</td><td>{"Complete" if c.get("cho_complete") else "Pending"}</td></tr>' for c in m['cases'])
+ downloads=' · '.join(f'<a href="../../supplements/weak-fine-cho/{p.name}">{p.name}</a>' for p in sorted(base.glob('*.csv')))
+ page=f'''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weak perturbations: fine waves, currents and Cho</title><style>body{{font:17px/1.55 system-ui,sans-serif;margin:auto;max-width:1500px;padding:28px;color:#21313c}}video,img{{width:100%;height:auto}}table{{border-collapse:collapse}}td,th{{padding:10px 30px;text-align:left;border-bottom:1px solid #ddd}}a{{color:#0869a0}}</style><main><a href="../../">Gallery home</a><h1>Weak perturbations: ak = 0.01, 0.1 and 0.2</h1><p>Three fresh 20 s runs in the original 32 × 64 × 12 cm tank. Currents use 65 × 129 × 96 cells; Cho uses 512 × 1024 points and 2.4× viscous damping. The initial waves are monochromatic, with wavelength 8 cm and identical weak current perturbations (0.05 cm/s RMS scale, 100× below the earlier strong seed). The parent and currents evolve with two-way coupling.</p><table><tr><th>Initial ak</th><th>Current/tracer status</th><th>Cho</th></tr>{rows}</table><p>Movies compare the three cases from left to right. Each has the blue parent-plus-Cho surface above either tracer concentration or Lagrangian-mean x velocity. Playback is 0.2× physical speed; fixed shared color scales apply across cases and throughout time.</p>{''.join(sections)}<h2>How to read these results</h2><p>The dye line marks the depth above which 99% of the dye remains. It is calculated from the horizontally averaged concentration, integrating within the finite-volume cell rather than snapping to cell boundaries. Dye is transported offline through saved currents every 0.02 s, with diffusivity 10⁻⁷ m²/s. Initial dye inventory is identical across cases.</p><p>Cho does not feed back into the currents or tracer. The wave-mode band matches the earlier fine campaigns; this is a controlled steepness comparison, not a claim of spatial convergence. Time begins from the same 16 s pre-aged wind-drift profile.</p><p>{downloads}</p><p><a href="../../supplements/weak-fine-cho/summary.json">Summary data</a> · <a href="../seed-sweep/">Earlier coarse controls</a></p></main></html>'''
+ dest=root/'experiments/weak-fine-cho';dest.mkdir(parents=True,exist_ok=True);(dest/'index.html').write_text(page)
+ index=root/'index.html';s=index.read_text();s=re.sub(re.escape(START)+'.*?'+re.escape(END),'',s,flags=re.S)
+ block=START+'<section><h2>Fine-grid weak-perturbation comparison</h2><p><a href="experiments/weak-fine-cho/">ak = 0.01, 0.1 and 0.2: parent + Cho, currents, tracer and 99% dye depths</a></p></section>'+END
+ assert '</main>' in s;index.write_text(s.replace('</main>',block+'</main>',1))
+if __name__=='__main__':apply(sys.argv[1] if len(sys.argv)>1 else 'gallery')

@@ -1,0 +1,44 @@
+{
+  "cases": [
+    {
+      "id": "ak001",
+      "ak": 0.01,
+      "seed_rms_m_s": 0.0005,
+      "state": "Awaiting results"
+    },
+    {
+      "id": "ak010",
+      "ak": 0.1,
+      "seed_rms_m_s": 0.0005,
+      "state": "Awaiting results"
+    },
+    {
+      "id": "ak020",
+      "ak": 0.2,
+      "seed_rms_m_s": 0.0005,
+      "state": "Awaiting results"
+    }
+  ],
+  "duration_s": 20,
+  "current_grid": [
+    65,
+    129,
+    96
+  ],
+  "cho_grid": [
+    512,
+    1024
+  ],
+  "cho_enabled": true,
+  "damping_multiplier": 2.4,
+  "seed_rms_m_s": 0.0005,
+  "snapshot_interval_s": 0.02,
+  "z99_definition": "Integral of horizontally averaged concentration from z99 to the surface equals 99% of total dye mass; exact piecewise-constant finite-volume integral within each cell.",
+  "tracer": "Conservative offline replay of saved Lagrangian-mean currents; diffusivity 1e-7 m2/s; identical fine-grid surface-cell release.",
+  "caveats": [
+    "Cho is driven by the parent and current but does not feed back into the currents or dye.",
+    "Retained wave mode band is unchanged from the earlier fine campaigns; finite-band warnings must be considered.",
+    "Time starts from a 16 s pre-aged wind-drift profile.",
+    "Tracer replay has numerical diffusion and a 0.02 s saved-current cadence."
+  ]
+}
