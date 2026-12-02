@@ -1,0 +1,70 @@
+{
+  "quantity": "paired_parent_plus_cho_and_passive_tracer",
+  "physical_interval_s": [
+    0.0,
+    20.0
+  ],
+  "physical_playback_speed": 0.2,
+  "fps": 20,
+  "video_frame_count": 2001,
+  "encoded_duration_s": 100.05,
+  "layout": "2 by 3; ak=.01, .1, .2 left to right; parent+Cho above, tracer below",
+  "cho_damping_multiplier": 2.4,
+  "tracer": {
+    "diffusivity_m2_s": 1e-07,
+    "initial_condition": "c/c0=1 in the top finite-volume cell and zero elsewhere; identical surface inventory",
+    "velocity": "saved Lagrangian-mean UL, linearly interpolated between 0.02 s snapshots",
+    "concentration_normalization": "c/c0, same initial top-cell concentration in all three cases",
+    "color_scale": "fixed c/(c + c_equilibrium), normalized over c/c0 from 0 to 1; shared across cases and times",
+    "scale_knee_c_over_c0": 0.001663217944921236,
+    "colors_clipped": false,
+    "color_scale_audit": {
+      "ak001": {
+        "minimum_displayed": 0.0,
+        "maximum_displayed": 1.0,
+        "fraction_above_scale": 0.0,
+        "fraction_below_zero": 0.0
+      },
+      "ak010": {
+        "minimum_displayed": 0.0,
+        "maximum_displayed": 1.0,
+        "fraction_above_scale": 0.0,
+        "fraction_below_zero": 0.0
+      },
+      "ak020": {
+        "minimum_displayed": 0.0,
+        "maximum_displayed": 1.0,
+        "fraction_above_scale": 0.0,
+        "fraction_below_zero": 0.0
+      }
+    },
+    "depth_exaggeration": 2,
+    "display_depth_m": 0.12,
+    "temporal_display": "Saved 0.02 s tracer states held between output frames; currents interpolated linearly during tracer integration",
+    "transport_scheme": "Conservative finite-volume MUSCL minmod, SSP RK2, centered molecular diffusion; periodic x/y, no flux top/bottom",
+    "mass_relative_errors": {
+      "ak001": 2.220446049250313e-16,
+      "ak010": 8.881784197001252e-16,
+      "ak020": 1.1102230246251565e-15
+    },
+    "scope": "Offline diagnostic, not a tracer evolved within the original native simulation. Saved-current cadence and numerical diffusion limit small-scale tracer interpretation."
+  },
+  "reference_url": "https://doi.org/10.1017/jfm.2023.920",
+  "source_hashes": {
+    "ak001": {
+      "native_signature": "b8b65be1f55a5fbe492eea3741e7939902babffb5de00cc9bf7a47a1ba7728f3",
+      "surface_movie_sha256": "ec374a4d8d96247d4519d329398aac25d2bd25616723f8e13432f60a737980cd",
+      "tracer_planes_sha256": "58efff33e1655c7202fdd0a7f1725da8055c7bb71fed42822ea17f8aa1b86e93"
+    },
+    "ak010": {
+      "native_signature": "a4af711fd561dceeb44771450a205c332bfc8481e3a9090c426584c09f01c7e4",
+      "surface_movie_sha256": "211ba8ef4dd82e0dd9de2c75386358360719dddc7ccc4c3fd50b2f74e09042b0",
+      "tracer_planes_sha256": "e44f4747bb4304da906e9d9544b27dca6e48b08dc0485bb08ef43f91de2d63e0"
+    },
+    "ak020": {
+      "native_signature": "bc4b14b8492b93ae2d04c09fe75205628a163ea5c0bd922538567a687c77c9b6",
+      "surface_movie_sha256": "62e426c2ee664cdc04bf7b111836a1f33a35732f4eee5f06bcbd31320a1e8e03",
+      "tracer_planes_sha256": "9050885d2552dae6ca87dbba218459eb956d9be368a488227a22b9e94081a89f"
+    }
+  }
+}

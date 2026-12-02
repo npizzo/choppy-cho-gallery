@@ -1,0 +1,65 @@
+{
+  "quantity": "paired_parent_plus_cho_and_Lagrangian_mean_x_velocity",
+  "physical_interval_s": [
+    0.0,
+    20.0
+  ],
+  "physical_playback_speed": 0.2,
+  "fps": 20,
+  "video_frame_count": 2001,
+  "encoded_duration_s": 100.05,
+  "layout": "2 by 3; ak=.01, .1, .2 left to right; parent+Cho above, along-wind velocity below",
+  "cho_damping_multiplier": 2.4,
+  "current": {
+    "field": "UL_u",
+    "definition": "Wave-averaged Lagrangian-mean x velocity, including its mean; not wave-orbital velocity",
+    "units": "cm/s",
+    "color_scale": "fixed shared asinh, centered on zero",
+    "linear_width_cm_s": 5.0,
+    "color_limits_cm_s": [
+      -45.0,
+      45.0
+    ],
+    "colors_clipped": false,
+    "color_scale_audit": {
+      "ak001": {
+        "minimum_cm_s": -0.18860304355621338,
+        "maximum_cm_s": 41.16580581665039,
+        "fraction_outside_scale": 0.0
+      },
+      "ak010": {
+        "minimum_cm_s": -13.091336250305176,
+        "maximum_cm_s": 27.370601654052734,
+        "fraction_outside_scale": 0.0
+      },
+      "ak020": {
+        "minimum_cm_s": -15.415307998657227,
+        "maximum_cm_s": 22.920167922973633,
+        "fraction_outside_scale": 0.0
+      }
+    },
+    "depth_exaggeration": 2,
+    "display_depth_m": 0.12,
+    "spatial_stride": 1,
+    "cell_centering": "Average adjacent periodic x faces",
+    "spatial_smoothing": false,
+    "temporal_display": "Saved 0.02 s current states held between output frames; surface frames every 0.01 s",
+    "simulation_rerun": false,
+    "scope": "Existing saved currents; Cho does not feed back into the current"
+  },
+  "reference_url": "https://doi.org/10.1017/jfm.2023.920",
+  "source_hashes": {
+    "ak001": {
+      "velocity_snapshot_sha256": "08b00179ce04cf0e343a1178906a5eb807cf08f9a5cbc68eacb6b674c93415e3",
+      "surface_movie_sha256": "ec374a4d8d96247d4519d329398aac25d2bd25616723f8e13432f60a737980cd"
+    },
+    "ak010": {
+      "velocity_snapshot_sha256": "35f78f4fb6258b5eae8747351547f5182280239c2dd0a8a3de2ef20dd6c03d8e",
+      "surface_movie_sha256": "211ba8ef4dd82e0dd9de2c75386358360719dddc7ccc4c3fd50b2f74e09042b0"
+    },
+    "ak020": {
+      "velocity_snapshot_sha256": "e8e94e1ea91db7663e88ff9554bde04baa37861dd07a9bc809f6db9f4decca7e",
+      "surface_movie_sha256": "62e426c2ee664cdc04bf7b111836a1f33a35732f4eee5f06bcbd31320a1e8e03"
+    }
+  }
+}

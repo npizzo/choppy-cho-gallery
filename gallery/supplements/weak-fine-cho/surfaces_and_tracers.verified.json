@@ -1,0 +1,14 @@
+{
+  "verified": true,
+  "decoded_frames": 2001,
+  "decoded_duration_s": 100.05,
+  "bytes": 7253285,
+  "all_frames_decoded": true,
+  "sha256": "55238c62ec5900c77eeb6d5063df0282913e62951892550fc1271b69544b5ad6",
+  "physical_interval_s": [
+    0.0,
+    20.0
+  ],
+  "declared_interval_complete": true,
+  "full_saved_interval": true
+}

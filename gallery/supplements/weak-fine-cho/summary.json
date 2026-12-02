@@ -6,6 +6,7 @@
       "seed_rms_m_s": 0.0005,
       "state": "Tracer processed",
       "native_end_s": 19.99999999999963,
+      "cho_complete": true,
       "z99_final_cm": -0.6156393697034733,
       "mass_relative_error": 2.220446049250313e-16
     },
@@ -15,6 +16,7 @@
       "seed_rms_m_s": 0.0005,
       "state": "Tracer processed",
       "native_end_s": 19.99999999999963,
+      "cho_complete": true,
       "z99_final_cm": -8.823830997284904,
       "mass_relative_error": 2.220446049250313e-16
     },
@@ -24,6 +26,7 @@
       "seed_rms_m_s": 0.0005,
       "state": "Tracer processed",
       "native_end_s": 19.99999999999963,
+      "cho_complete": true,
       "z99_final_cm": -10.762993928016952,
       "mass_relative_error": 2.220446049250313e-16
     }
