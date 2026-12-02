@@ -10,7 +10,10 @@
       "id": "ak010",
       "ak": 0.1,
       "seed_rms_m_s": 0.0005,
-      "state": "Awaiting results"
+      "state": "Tracer processed",
+      "native_end_s": 19.99999999999963,
+      "z99_final_cm": -8.823830997284904,
+      "mass_relative_error": 2.220446049250313e-16
     },
     {
       "id": "ak020",
