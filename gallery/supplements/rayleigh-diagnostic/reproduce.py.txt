@@ -1,0 +1,24 @@
+"""Reproduce all default Rayleigh solves from the public saved current profiles.
+Run: python reproduce.py. Requires numpy and scipy. No Unity access needed.
+"""
+from pathlib import Path
+import csv,json
+import numpy as np
+from rayleigh import mode,profile,validate
+ROOT=Path(__file__).resolve().parent;OUT=ROOT/'results'
+with (OUT/'input_profiles.csv').open() as f:inputs=list(csv.DictReader(f))
+with (OUT/'mean_profiles.csv').open() as f:reference=list(csv.DictReader(f))
+with (OUT/'local_columns.csv').open() as f:localref=list(csv.DictReader(f))
+groups={}
+for r in inputs:groups.setdefault((r['case'],float(r['time_s']),r['sample'],int(r['ix']),int(r['iy'])),[]).append(r)
+errors=[];validate()
+for (case,t,sample,ix,iy),a in groups.items():
+ a.sort(key=lambda r:float(r['z_m']));zc=np.array([float(r['z_m']) for r in a]);u=np.array([float(r['UE_u_m_s']) for r in a]);v=np.array([float(r['UE_v_m_s']) for r in a]);H=-float(a[0]['z_lower_m']);k=2*np.pi/.08
+ for angle in ([0,45,90,135,180] if sample=='horizontal_mean' else [0]):
+  theta=np.deg2rad(angle);r=mode(profile(zc,u*np.cos(theta)+v*np.sin(theta),H),H,k)
+  if sample=='horizontal_mean':expected=next(x for x in reference if x['case']==case and float(x['time_s'])==t and int(x['angle_deg'])==angle)
+  else:expected=next(x for x in localref if x['case']==case and float(x['time_s'])==t and int(x['ix'])==ix and int(x['iy'])==iy)
+  dc=abs(r['c']-float(expected['c_rayleigh_m_s']));dq=abs(100*r['q_relative_L2']-float(expected['displacement_relative_L2_pct']))
+  assert dc<1e-9 and dq<1e-6,(case,t,angle,dc,dq)
+  errors.append((dc,dq))
+print(json.dumps(dict(passed=True,solves=len(errors),max_phase_difference_m_s=max(x[0] for x in errors),max_shape_difference_percentage_points=max(x[1] for x in errors)),indent=2))

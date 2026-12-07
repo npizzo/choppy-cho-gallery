@@ -1,0 +1,22 @@
+{
+  "rest": {
+    "phase_relative_error": 1.7197492540130546e-12,
+    "velocity_shape_max_error": 7.771561172376096e-16
+  },
+  "uniform": {
+    "phase_relative_error": 1.5448974608392142e-12,
+    "velocity_shape_max_error": 7.771561172376096e-16
+  },
+  "linear_shear": {
+    "phase_relative_error": 4.2841433056187637e-13,
+    "velocity_shape_max_error": 6.661338147750939e-16
+  },
+  "linear_capillary": {
+    "phase_relative_error": 0.0,
+    "velocity_shape_max_error": 8.881784197001252e-16
+  },
+  "independent_curved_rayleigh_bvp": {
+    "phase_absolute_error_m_s": 9.824918656420323e-13,
+    "velocity_shape_max_error": 3.067701648262755e-11
+  }
+}

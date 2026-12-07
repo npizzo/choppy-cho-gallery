@@ -1,0 +1,156 @@
+{
+  "complete": true,
+  "scope": "Frozen-profile linear shear-response diagnostic, not a finite-amplitude or fully three-dimensional error bound.",
+  "source_campaign": "gerstner-controls",
+  "source_job": "2794613",
+  "source_state": "FAILED",
+  "source_stop_s": {
+    "nowave": 11.719999999998858,
+    "stokes": 11.67999999999888,
+    "gerstner_compensated": 11.859999999999783,
+    "compensated_nowave": 11.67999999999888
+  },
+  "times_s": [
+    0,
+    2,
+    4,
+    6,
+    8,
+    10
+  ],
+  "angles_deg": [
+    0,
+    45,
+    90,
+    135,
+    180
+  ],
+  "wavelength_m": 0.08,
+  "reference": "Free-surface Rayleigh boundary value problem; conservative displacement form, supercritical positive-frequency surface branch.",
+  "interpolation": "Piecewise-linear through depth centers, constant over endpoint half-cells; linear endpoint extrapolation and PCHIP interior checked separately.",
+  "mode_norm": "q(0)=1 and w(0)=1 separately; relative depth-integrated L2 versus finite-depth no-shear modes.",
+  "interpretation": "Rayleigh is linear in wave amplitude. Compare its current shift with c0+integral(W UE). The saved Stokes self-interaction is audited separately, not counted as Rayleigh error. No-wave cases and nonzero azimuths are hypothetical probe waves.",
+  "limitations": [
+    "Only first 10 s; native job failed before 30 s and no terminal traceback was saved.",
+    "Local columns ignore horizontal gradients and vertical mean velocity; nine samples do not bound all columns.",
+    "Frozen-mode analysis ignores nonadiabatic evolution, scattering, finite-amplitude changes and reciprocal coupling errors.",
+    "No new wave-current simulations launched."
+  ],
+  "validation": {
+    "rest": {
+      "phase_relative_error": 1.7197492540130546e-12,
+      "velocity_shape_max_error": 7.771561172376096e-16
+    },
+    "uniform": {
+      "phase_relative_error": 1.5448974608392142e-12,
+      "velocity_shape_max_error": 7.771561172376096e-16
+    },
+    "linear_shear": {
+      "phase_relative_error": 4.2841433056187637e-13,
+      "velocity_shape_max_error": 6.661338147750939e-16
+    },
+    "linear_capillary": {
+      "phase_relative_error": 0.0,
+      "velocity_shape_max_error": 8.881784197001252e-16
+    },
+    "independent_curved_rayleigh_bvp": {
+      "phase_absolute_error_m_s": 9.824918656420323e-13,
+      "velocity_shape_max_error": 3.067701648262755e-11
+    }
+  },
+  "numerical_refinement": [
+    {
+      "case": "nowave",
+      "time_s": 0,
+      "phase_difference_m_s": 6.879842251450441e-10,
+      "displacement_max_difference": 2.852420105670106e-10
+    },
+    {
+      "case": "nowave",
+      "time_s": 10,
+      "phase_difference_m_s": 5.434658278957727e-11,
+      "displacement_max_difference": 6.582496658857906e-09
+    },
+    {
+      "case": "stokes",
+      "time_s": 0,
+      "phase_difference_m_s": 6.879842251450441e-10,
+      "displacement_max_difference": 2.852420105670106e-10
+    },
+    {
+      "case": "stokes",
+      "time_s": 10,
+      "phase_difference_m_s": 7.46296913156641e-11,
+      "displacement_max_difference": 5.806229552707265e-09
+    },
+    {
+      "case": "gerstner_compensated",
+      "time_s": 0,
+      "phase_difference_m_s": 3.746664090087393e-09,
+      "displacement_max_difference": 3.814685789471639e-10
+    },
+    {
+      "case": "gerstner_compensated",
+      "time_s": 10,
+      "phase_difference_m_s": 1.8455803552086536e-10,
+      "displacement_max_difference": 2.4818751220845314e-09
+    },
+    {
+      "case": "compensated_nowave",
+      "time_s": 0,
+      "phase_difference_m_s": 3.746664090087393e-09,
+      "displacement_max_difference": 3.814685789471639e-10
+    },
+    {
+      "case": "compensated_nowave",
+      "time_s": 10,
+      "phase_difference_m_s": 6.637990712654585e-10,
+      "displacement_max_difference": 2.1208033912367696e-08
+    }
+  ],
+  "elapsed_seconds": 67.43045616149902,
+  "native_phase_identity_max_abs_m_s": 2.302131874021285e-09,
+  "input_manifest_sha256": "1b5e6ca9beb232851b2fd9d807f47b0b194fe5001658819e71a8c9751cd0abc1",
+  "code_sha256": {
+    "rayleigh.py": "753ed4a262dcc7d30e35452e8e768ef1ef8eca7b3f49ac411e59bd07ec23a20c",
+    "analyze.py": "ffc36e7a7ca18518dc28679816509b12ce4eae8e894fb7b0b36b591b6533f979"
+  },
+  "case_summaries": {
+    "nowave": {
+      "max_abs_linear_closure_error_pct_c0": 6.641592173462506e-05,
+      "max_displacement_L2_pct": 0.11535416074638419,
+      "max_vertical_velocity_L2_pct": 0.10483228226665874,
+      "max_local_displacement_L2_pct": 0.14227953800869653,
+      "max_abs_local_phase_error_pct_c0": 0.00011231138939393958,
+      "max_interpolation_phase_change_pct_c0": 0.0001885137611080848,
+      "min_critical_margin_m_s": 0.35258697056196414
+    },
+    "stokes": {
+      "max_abs_linear_closure_error_pct_c0": 6.641592173462506e-05,
+      "max_displacement_L2_pct": 0.11535416074638419,
+      "max_vertical_velocity_L2_pct": 0.10483228226665874,
+      "max_local_displacement_L2_pct": 0.14384818445622596,
+      "max_abs_local_phase_error_pct_c0": 0.00011231138939393958,
+      "max_interpolation_phase_change_pct_c0": 0.0001885137611080848,
+      "min_critical_margin_m_s": 0.35258697056196414
+    },
+    "gerstner_compensated": {
+      "max_abs_linear_closure_error_pct_c0": 0.005273754513340798,
+      "max_displacement_L2_pct": 1.036553807923523,
+      "max_vertical_velocity_L2_pct": 0.9378891608109273,
+      "max_local_displacement_L2_pct": 1.0607491766943715,
+      "max_abs_local_phase_error_pct_c0": 0.005646385422452482,
+      "max_interpolation_phase_change_pct_c0": 0.0016655076183325194,
+      "min_critical_margin_m_s": 0.3456905924607168
+    },
+    "compensated_nowave": {
+      "max_abs_linear_closure_error_pct_c0": 0.005273754513340798,
+      "max_displacement_L2_pct": 1.036553807923523,
+      "max_vertical_velocity_L2_pct": 0.9378891608109273,
+      "max_local_displacement_L2_pct": 1.0607491766943715,
+      "max_abs_local_phase_error_pct_c0": 0.005646385422452482,
+      "max_interpolation_phase_change_pct_c0": 0.0016655076183325194,
+      "min_critical_margin_m_s": 0.3456905924607168
+    }
+  }
+}

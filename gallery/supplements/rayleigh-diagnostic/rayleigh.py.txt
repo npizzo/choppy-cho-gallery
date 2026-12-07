@@ -1,0 +1,108 @@
+"""Frozen-profile surface-wave diagnostic; no wave/current dynamics advanced.
+Solve [(V-c)^2 q_z]_z - k^2(V-c)^2 q=0, q(-H)=0,
+(V(0)-c)^2 q_z(0)=(g+T*k*k)q(0). q is vertical displacement.
+Equivalent to Rayleigh for w=(V-c)q, avoiding numerical second derivatives of V.
+"""
+import numpy as np
+from scipy.integrate import solve_ivp
+try:
+ from scipy.integrate import simpson
+except ImportError:
+ from scipy.integrate import simps as simpson
+from scipy.optimize import brentq
+from scipy.interpolate import PchipInterpolator, CubicSpline
+
+def profile(zc,values,H,method='linear_flat'):
+ zc=np.asarray(zc);v=np.asarray(values)
+ if method=='linear_flat':
+  f=lambda z:np.interp(z,zc,v)
+ elif method=='linear_extrap':
+  vb=v[0]+(-H-zc[0])*(v[1]-v[0])/(zc[1]-zc[0]);vt=v[-1]-zc[-1]*(v[-1]-v[-2])/(zc[-1]-zc[-2])
+  zz=np.r_[-H,zc,0.];vv=np.r_[vb,v,vt]
+  f=lambda z:np.interp(z,zz,vv)
+ elif method=='pchip_flat':
+  interp=PchipInterpolator(zc,v,extrapolate=False)
+  f=lambda z:interp(np.clip(z,zc[0],zc[-1]))
+ else:raise ValueError(method)
+ f.knots=np.r_[-H,zc,0.]
+ f.profile_method=method
+ return f
+
+def mode(V,H,k,g=9.81,T=0.,rtol=2e-8,max_step=.24,output_z=None,force_ode=False):
+ c0=np.sqrt((g/k+T*k)*np.tanh(k*H));G=(g+T*k*k)/(k*c0*c0)
+ def shoot(C,dense=False):
+  if not force_ode and getattr(V,'profile_method','').startswith('linear'):
+   # Exact transfer through each linear-shear segment. q and flux r are
+   # continuous across shear jumps; w_z has the required Rayleigh jump.
+   from types import SimpleNamespace
+   ss=k*V.knots;vv=V(V.knots)/c0;Q=[0.];R=[1.]
+   for j,ds in enumerate(np.diff(ss)):
+    d0=vv[j]-C;d1=vv[j+1]-C;S=(vv[j+1]-vv[j])/ds
+    w0=d0*Q[-1];dw0=S*Q[-1]+R[-1]/d0
+    ch=np.cosh(ds);sh=np.sinh(ds);w1=w0*ch+dw0*sh;dw1=w0*sh+dw0*ch
+    Q.append(w1/d1);R.append(d1*dw1-S*w1)
+   Q=np.array(Q);R=np.array(R)
+   def evaluate(points):
+    points=np.asarray(points);j=np.clip(np.searchsorted(ss,points,side='right')-1,0,len(ss)-2)
+    ds=points-ss[j];S=(vv[j+1]-vv[j])/(ss[j+1]-ss[j]);d0=vv[j]-C;d1=d0+S*ds
+    w0=d0*Q[j];dw0=S*Q[j]+R[j]/d0
+    w1=w0*np.cosh(ds)+dw0*np.sinh(ds);dw1=w0*np.sinh(ds)+dw0*np.cosh(ds)
+    return np.array([w1/d1,d1*dw1-S*w1])
+   return SimpleNamespace(y=np.array([Q,R]),sol=evaluate)
+  def rhs(s,y):
+   d=float(V(s/k))/c0-C;d2=d*d
+   return [y[1]/d2,d2*y[0]]
+  sol=solve_ivp(rhs,(-k*H,0.),[0.,1.],method='DOP853',rtol=rtol,atol=rtol*1e-3,max_step=max_step,dense_output=dense)
+  assert sol.success,sol.message
+  return sol
+ def residual(C):
+  sol=shoot(C);q,r=sol.y[:,-1];return r/q-G
+ probe=np.linspace(-H,0,801);vmax=float(np.max(V(probe)))/c0
+ gap=.12;lo=vmax+gap;hi=vmax+1.8
+ while residual(lo)>=0 and gap>1e-5:
+  gap*=.25;lo=vmax+gap
+ assert residual(lo)<0<residual(hi),'Surface branch not bracketed; do not force a root'
+ C=brentq(residual,lo,hi,xtol=2e-11,rtol=2e-11)
+ sol=shoot(C,True);z=np.linspace(-H,0,801) if output_z is None else np.asarray(output_z)
+ q,r=sol.sol(k*z);q/=sol.y[0,-1]
+ Vz=np.asarray(V(z));c=C*c0;w=(Vz-c)/(float(V(0.))-c)*q
+ airy=np.sinh(k*(z+H))/np.sinh(k*H)
+ W=2*k*np.cosh(2*k*(z+H))/np.sinh(2*k*H)
+ # Integrate on every data interval, so tiny closure errors are not contaminated
+ # by quadrature across interpolation corners.
+ knots=getattr(V,'knots',np.linspace(-H,0,65));gx,gw=np.polynomial.legendre.leggauss(8)
+ qz=.5*(knots[1:,None]+knots[:-1,None])+.5*np.diff(knots)[:,None]*gx
+ qw=.5*np.diff(knots)[:,None]*gw
+ weak=c0+float(np.sum(qw*(2*k*np.cosh(2*k*(qz+H))/np.sinh(2*k*H))*V(qz)))
+ qerror=np.sqrt(simpson((q-airy)**2,x=z)/simpson(airy**2,x=z))
+ werror=np.sqrt(simpson((w-airy)**2,x=z)/simpson(airy**2,x=z))
+ return dict(c=c,c0=c0,c_weak=weak,q=q,w=w,z=z,airy=airy,
+  q_relative_L2=qerror,w_relative_L2=werror,q_max_abs=float(np.max(abs(q-airy))),w_max_abs=float(np.max(abs(w-airy))),
+  critical_margin=float(np.min(abs(c-Vz))),surface_residual=abs(residual(C))/G)
+
+def validate():
+ H=.12;k=2*np.pi/.08;g=9.81;records={}
+ for label,V0,S,T in [('rest',0.,0.,0.),('uniform',.04,0.,0.),('linear_shear',.025,2.,0.),('linear_capillary',-.02,-3.,7.3e-5)]:
+  V=lambda z:V0+S*np.asarray(z)
+  zc=np.linspace(-H+.0002,-.0002,49)
+  r=mode(profile(zc,V(zc),H,'linear_extrap'),H,k,g,T,rtol=2e-10,max_step=.08)
+  h=np.tanh(k*H);exact=V0-S*h/(2*k)+np.sqrt((g/k+T*k)*h+(S*h/(2*k))**2)
+  err=abs(r['c']-exact)/abs(exact);shape=np.max(abs(r['w']-r['airy']))
+  assert err<2e-9 and shape<2e-8,(label,err,shape)
+  records[label]=dict(phase_relative_error=err,velocity_shape_max_error=float(shape))
+ # Independent standard-Rayleigh BVP for a smooth curved profile.
+ from scipy.integrate import solve_bvp
+ a=-.012;V=lambda z:a*np.exp(2*k*np.asarray(z));r=mode(V,H,k,rtol=2e-10,max_step=.06)
+ z=np.linspace(-H,0,241);cguess=r['c'];w0=np.sinh(k*(z+H))/np.sinh(k*H)
+ def rhs(z,y,p):return np.vstack([y[1],(k*k+4*k*k*V(z)/(V(z)-p[0]))*y[0]])
+ def bc(ya,yb,p):
+  d=a-p[0];return np.array([ya[0],yb[0]-1,d*d*yb[1]-(d*2*k*a+g)*yb[0]])
+ bvp=solve_bvp(rhs,bc,z,np.vstack([w0,k*np.cosh(k*(z+H))/np.sinh(k*H)]),p=[cguess],tol=2e-8,max_nodes=4000)
+ assert bvp.success,bvp.message
+ ce=abs(bvp.p[0]-r['c']);we=float(np.max(abs(bvp.sol(r['z'])[0]-r['w'])))
+ assert ce<2e-8 and we<2e-7,(ce,we)
+ records['independent_curved_rayleigh_bvp']=dict(phase_absolute_error_m_s=ce,velocity_shape_max_error=we)
+ return records
+if __name__=='__main__':
+ import json,time
+ t=time.time();print(json.dumps(validate(),indent=2));print('wall_seconds',time.time()-t)

@@ -6,8 +6,9 @@
       "ak": 0.0,
       "UL_factor": 0.1,
       "seed_rms_m_s": 0.0005,
-      "state": "native_running",
-      "updated_at_utc": "2026-12-07T01:37:40.625894+00:00"
+      "state": "failed",
+      "updated_at_utc": "2026-12-07T01:37:40.625894+00:00",
+      "last_saved_time_s": 11.719999999998858
     },
     {
       "id": "stokes",
@@ -15,8 +16,9 @@
       "ak": 0.2,
       "UL_factor": 1.1,
       "seed_rms_m_s": 0.0005,
-      "state": "native_running",
-      "updated_at_utc": "2026-12-07T01:37:40.625895+00:00"
+      "state": "failed",
+      "updated_at_utc": "2026-12-07T01:37:40.625895+00:00",
+      "last_saved_time_s": 11.67999999999888
     },
     {
       "id": "gerstner_compensated",
@@ -24,8 +26,9 @@
       "ak": 0.2,
       "UL_factor": 0.1,
       "seed_rms_m_s": 0.0005,
-      "state": "native_running",
-      "updated_at_utc": "2026-12-07T01:37:40.625884+00:00"
+      "state": "failed",
+      "updated_at_utc": "2026-12-07T01:37:40.625884+00:00",
+      "last_saved_time_s": 11.859999999999783
     },
     {
       "id": "compensated_nowave",
@@ -33,8 +36,9 @@
       "ak": 0.0,
       "UL_factor": -0.9,
       "seed_rms_m_s": 0.0005,
-      "state": "native_running",
-      "updated_at_utc": "2026-12-07T01:37:40.625902+00:00"
+      "state": "failed",
+      "updated_at_utc": "2026-12-07T01:37:40.625902+00:00",
+      "last_saved_time_s": 11.67999999999888
     }
   ],
   "source_snapshot_time_s": 4.999999999999981,
@@ -130,5 +134,8 @@
     "cho_enabled": false,
     "duration_s": 30.0,
     "design_sha256": "49d8dd6024b59c8e797c2c1e58ccf916ade14ff5399e59857f4de4f13a537cb3"
-  }
+  },
+  "complete": false,
+  "campaign_status": "Native job failed before target; first 10 seconds used for Rayleigh diagnostic. Cause unresolved.",
+  "rayleigh_diagnostic": "../rayleigh-diagnostic/"
 }
