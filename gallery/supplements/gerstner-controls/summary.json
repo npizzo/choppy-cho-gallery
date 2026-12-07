@@ -1,0 +1,87 @@
+{
+  "cases": [
+    {
+      "id": "nowave",
+      "label": "No waves",
+      "ak": 0.0,
+      "UL_factor": 0.1,
+      "seed_rms_m_s": 0.0005,
+      "state": "queued"
+    },
+    {
+      "id": "stokes",
+      "label": "Stokes waves / matched Eulerian current",
+      "ak": 0.2,
+      "UL_factor": 1.1,
+      "seed_rms_m_s": 0.0005,
+      "state": "queued"
+    },
+    {
+      "id": "gerstner_compensated",
+      "label": "Gerstner-compensated waves",
+      "ak": 0.2,
+      "UL_factor": 0.1,
+      "seed_rms_m_s": 0.0005,
+      "state": "queued"
+    },
+    {
+      "id": "compensated_nowave",
+      "label": "Compensating current / no waves",
+      "ak": 0.0,
+      "UL_factor": -0.9,
+      "seed_rms_m_s": 0.0005,
+      "state": "queued"
+    }
+  ],
+  "source_snapshot_time_s": 4.999999999999981,
+  "grid": [
+    33,
+    65,
+    48
+  ],
+  "domain_m": [
+    0.32,
+    0.64,
+    0.12
+  ],
+  "duration_s": 30.0,
+  "native_dt_s": 0.001,
+  "cho_enabled": false,
+  "wind_stress": 0.0,
+  "reference_ak": 0.2,
+  "wavelength_m": 0.08,
+  "reference_surface_p_m_s": 0.014136749235295617,
+  "base_shear_fraction": 0.1,
+  "retained_modes": [
+    [
+      4,
+      0
+    ]
+  ],
+  "coupling": "two_way; one carrier, no sideband scattering",
+  "tracer": "Conservative saved-UL replay, kappa=1e-7; common surface-cell release.",
+  "caveats": [
+    "Mechanism screening, not spatially converged DNS.",
+    "One rescaled inherited turbulent realization; no ensemble significance.",
+    "Gerstner-compensated plus background shear and turbulence is not an exact finite-amplitude Gerstner solution.",
+    "Suppression prediction concerns classical streamwise-independent CL2 growth, not every three-dimensional instability or all mixing.",
+    "Single retained carrier isolates current-side coupling; it cannot test transverse redistribution of parent modes.",
+    "Molecular viscosity relaxes compensation; diagnose actual evolving shear.",
+    "z99 near the 12 cm bottom is censored; mean depth and earlier-time flux remain necessary."
+  ],
+  "updated_at_utc": "2026-12-07T01:34:20.094541+00:00",
+  "submission": {
+    "job_id": "2794613",
+    "state": "submitted_validation_gated",
+    "cases": [
+      "nowave",
+      "stokes",
+      "gerstner_compensated",
+      "compensated_nowave"
+    ],
+    "submitted_at_utc": "2026-12-07T01:33:31.853877+00:00",
+    "cho_enabled": false,
+    "duration_s": 30.0,
+    "design_sha256": "49d8dd6024b59c8e797c2c1e58ccf916ade14ff5399e59857f4de4f13a537cb3"
+  }
+}
