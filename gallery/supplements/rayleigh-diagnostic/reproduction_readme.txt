@@ -8,7 +8,7 @@ The script runs analytic/independent solver checks and recomputes the 120
 mean-profile and 216 local-column default Rayleigh solutions from the public
 input_profiles.csv. It compares phase speeds and displacement-shape measures
 with the archived CSV tables. No access to Unity or private simulation files is
-required. Plotting additionally requires Matplotlib: python plot_results.py.
+required. The published PNG figures can be downloaded separately.
 
 rayleigh.py implements an exact transfer solution for each piecewise-linear
 shear layer, plus an independent conservative ODE form and a standard-Rayleigh
