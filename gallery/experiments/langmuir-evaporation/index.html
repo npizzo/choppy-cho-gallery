@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Langmuir circulation and evaporation · Wave gallery</title>
+<meta name="description" content="Compare surface evaporation, vertical velocity and dye in a numerical tank with no waves and with 8 cm waves of two steepnesses.">
+<meta name="theme-color" content="#f7f6f1">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f6f1;color:#102f40;font:17px/1.55 system-ui,sans-serif}
+main,nav,footer{margin:auto;width:min(94%,1430px)}
+nav,footer,.tools,figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav,footer{padding:19px 0;font-size:15px}
+nav{border-bottom:1px solid #b9cccb}
+a{color:#065e69;text-underline-offset:4px}
+nav a:first-child{font-weight:650}
+header{margin:clamp(24px,4vw,54px) 0 24px}
+h1,h2{font:normal clamp(2.25rem,4.7vw,4.7rem)/1.08 Georgia,serif;letter-spacing:-.035em;margin:10px 0 16px;text-wrap:balance}
+h2{font-size:clamp(1.8rem,3.3vw,3rem)}
+p{margin:.6em 0;max-width:80ch}
+.kicker{color:#116767;letter-spacing:.12em;font-weight:700;font-size:12px;text-transform:uppercase}
+header p:last-child{font-size:clamp(17px,1.5vw,21px)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+figure{margin:0;min-width:0}
+figcaption{font-size:20px;margin:0 0 10px}
+figcaption a,.small,output{font-size:15px}
+video{width:100%;height:auto;display:block;border-radius:8px;background:#092331}
+.tools{justify-content:flex-start;margin:16px 0}
+[hidden]{display:none}
+button{font:inherit;font-size:16px;cursor:pointer;border:1px solid #47747b;background:transparent;color:#103f48;padding:9px 18px;border-radius:24px}
+button:first-child,button:hover{background:#075967;color:white}
+output{font-variant-numeric:tabular-nums;color:#21495a}
+.small{color:#39586a}
+section,footer{margin-top:36px;border-top:1px solid #b9cccb}
+section{padding-top:26px}
+#comparison video{margin:20px auto 12px;max-width:1200px}
+#comparison figure{max-width:1200px;margin:auto}
+#comparison figcaption{font-size:15px}
+footer{padding-bottom:36px}
+@media(max-width:760px){.pair{grid-template-columns:1fr}body{font-size:16px}main,nav,footer{width:91%}.tools{gap:8px}button{padding:8px 13px}output{width:100%}}
+</style>
+</head>
+<body>
+<nav><a href="../../">← Wave gallery</a><a href="#comparison">No-wave comparison ↓</a></nav>
+<main>
+<header>
+<p class="kicker">Weak initial perturbations · 8 cm waves · 0–30 s at half speed</p>
+<h1>Langmuir circulation and evaporation</h1>
+<p>At 5 seconds, narrow bands of enhanced evaporation run downwind for <i>ak</i> = 0.1. For the steeper waves, the bands have already broken into shorter patches.</p>
+</header>
+<div class="pair">
+<figure>
+<figcaption><strong><i>ak</i> = 0.1</strong><a href="flux_ak010.mp4" download aria-label="Download surface movie for ak 0.1">Download MP4</a></figcaption>
+<video aria-label="Surface evaporation, ak = 0.1" controls playsinline muted preload="metadata" width="1152" height="648" poster="flux_ak010_0250.jpg" src="flux_ak010.mp4"></video>
+</figure>
+<figure>
+<figcaption><strong><i>ak</i> = 0.2</strong><a href="flux_ak020.mp4" download aria-label="Download surface movie for ak 0.2">Download MP4</a></figcaption>
+<video aria-label="Surface evaporation, ak = 0.2" controls playsinline muted preload="metadata" width="1152" height="648" poster="flux_ak020_0250.jpg" src="flux_ak020.mp4"></video>
+</figure>
+</div>
+<div class="tools" hidden>
+<button id="play">Play both</button><button id="jump">View 5 s</button><button id="reset">Restart</button>
+<output id="clock" aria-live="off">Previews at 5 s</output>
+</div>
+<p class="small">White shading highlights evaporation above the instantaneous surface average. Blue shading follows the wave slopes. The camera looks downwind across the periodic tank. These views show the surface source of vapor. Visible mist would require a model of airborne liquid droplets.</p>
+<section id="comparison">
+<p class="kicker">Matched control · Fixed color scales</p>
+<h2>What happens beneath the streaks?</h2>
+<p>Read across from no waves to the two wave cases. Red marks enhanced evaporation in the top row and rising water in the middle row. The bottom row shows dye in a vertical slice across the tank. At 5 seconds the deepest dye plumes appear under the steeper waves.</p>
+<figure>
+<video aria-label="Latent heat flux, vertical velocity and dye in three matched runs" controls playsinline muted preload="metadata" width="1600" height="1060" poster="comparison_0250.jpg" src="comparison.mp4"></video>
+<figcaption><span>Wind points up the page. The dye section is enlarged vertically by 1.75×.</span><a href="comparison.mp4" download>Download comparison MP4</a></figcaption>
+</figure>
+</section>
+<section>
+<h2>How the experiment works</h2>
+<p>The three runs start from the same wind-driven flow with a perturbation scale of 0.05 cm/s. The tank extends 32 cm downwind, 64 cm across and 12 cm deep. The product of wave amplitude and wavenumber, <i>ak</i>, sets the initial steepness. These matched runs omit the Cho ripples.</p>
+<p>Saved currents transport heat through the water. Evaporation cools the surface, which in turn reduces evaporation. Air and water start at 20 °C, with air at 70% relative humidity. The air conditions are prescribed and the cooling cannot change the saved currents. The moving wave surface is reconstructed for display.</p>
+</section>
+</main>
+<footer><a href="../seed-sweep/">Original weak-perturbation runs</a><a href="../weak-fine-cho/">Fine-grid runs with Cho</a><a href="../../">Gallery home ↑</a></footer>
+<script>
+const [a,b]=document.querySelectorAll('.pair video');
+const playButton=document.querySelector('#play'),clock=document.querySelector('#clock');
+const pair=[a,b];
+let linked=false;
+function showTime(){
+  clock.textContent='Model time · '+Math.min(30,a.currentTime/2).toFixed(2)+' s';
+}
+function pause(){
+  linked=false;
+  pair.forEach(v=>v.pause());
+  playButton.textContent='Play both';
+  showTime();
+}
+function go(t){
+  pause();
+  pair.forEach(v=>v.currentTime=t);
+  showTime();
+}
+function start(){
+  if (a.ended || a.currentTime>=60) go(0);
+  linked=true;
+  b.currentTime=a.currentTime;
+  b.playbackRate=a.playbackRate;
+  playButton.textContent='Pause both';
+  Promise.all(pair.map(v=>v.play())).catch(()=>{
+    if(linked){pause();clock.textContent='Use the controls on each video to play separately.'}
+  });
+}
+playButton.onclick=()=>linked?pause():start();
+document.querySelector('#jump').onclick=()=>go(10);
+document.querySelector('#reset').onclick=()=>{go(0);start()};
+for(const v of pair){
+  v.onpause=()=>{if(linked && v.paused)pause()};
+  v.onseeking=()=>{if(linked && Math.abs(a.currentTime-b.currentTime)>.08)(v===a?b:a).currentTime=v.currentTime};
+  v.onratechange=()=>{if(linked)(v===a?b:a).playbackRate=v.playbackRate};
+}
+a.ontimeupdate=()=>{
+  if(!linked)return;
+  showTime();
+  if(!a.seeking && !b.seeking && b.readyState>=3 && Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime;
+};
+document.querySelector('.tools').hidden=false;
+</script>
+</body></html>
