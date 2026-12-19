@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Langmuir circulation and evaporation · Wave gallery</title>
-<meta name="description" content="Compare surface evaporation, vertical velocity and dye in a numerical tank with no waves and with 8 cm waves of two steepnesses.">
+<meta name="description" content="Compare surface evaporation, vertical velocity and dye in a numerical tank with 8 cm parent waves and Cho ripples, alongside a separate no-wave control.">
 <meta name="theme-color" content="#f7f6f1">
 <style>
 *{box-sizing:border-box}
@@ -34,21 +34,76 @@ output{font-variant-numeric:tabular-nums;color:#21495a}
 .small{color:#39586a}
 section,footer{margin-top:36px;border-top:1px solid #b9cccb}
 section{padding-top:26px}
-#comparison video{margin:20px auto 12px;max-width:1200px}
-#comparison figure{max-width:1200px;margin:auto}
-#comparison figcaption{font-size:15px}
+:is(#comparison,#fine-diagnostics) video{margin:20px auto 12px;max-width:1200px}
+:is(#comparison,#fine-diagnostics) figure{max-width:1200px;margin:auto}
+:is(#comparison,#fine-diagnostics) figcaption{font-size:15px}
 footer{padding-bottom:36px}
 @media(max-width:760px){.pair{grid-template-columns:1fr}body{font-size:16px}main,nav,footer{width:91%}.tools{gap:8px}button{padding:8px 13px}output{width:100%}}
+details{margin:22px 0}summary{font-weight:600;color:#065e69;cursor:pointer;margin-bottom:14px}details figure{max-width:970px}details img{display:block;width:100%;border-radius:8px}section,details{scroll-margin-top:12px}.tools button:first-child{min-width:134px}nav div{display:flex;gap:18px;flex-wrap:wrap}
 </style>
 </head>
 <body>
-<nav><a href="../../">← Wave gallery</a><a href="#comparison">No-wave comparison ↓</a></nav>
+<nav><a href="../../">← Wave gallery</a><div><a href="#fine-diagnostics">Flux and dye ↓</a><a href="#control">No-wave control ↓</a></div></nav>
 <main>
 <header>
-<p class="kicker">Weak initial perturbations · 8 cm waves · 0–30 s at half speed</p>
+<p class="kicker">Parent + Cho · 8 cm waves · 0–20 s at quarter speed</p>
 <h1>Langmuir circulation and evaporation</h1>
-<p>At 5 seconds, narrow bands of enhanced evaporation run downwind for <i>ak</i> = 0.1. For the steeper waves, the bands have already broken into shorter patches.</p>
+<p>Watch the short ripples on the steeper waves and the long white streaks that run across the crests. White shading marks stronger evaporation relative to each frame’s average.</p>
 </header>
+<div class="pair">
+<figure>
+<figcaption><strong><i>ak</i> = 0.1</strong><a href="https://raw.githubusercontent.com/npizzo/choppy-cho-gallery/2bcba51d477ccbb69e6848d70faf3cf5f091843a/movies/langmuir-evaporation/ak010.mp4" aria-label="Download parent plus Cho for ak 0.1">Download MP4</a></figcaption>
+<video aria-label="Parent plus Cho and evaporation, ak = 0.1" controls playsinline muted preload="metadata" width="1344" height="756" poster="fine/ak010.jpg" src="https://raw.githubusercontent.com/npizzo/choppy-cho-gallery/2bcba51d477ccbb69e6848d70faf3cf5f091843a/movies/langmuir-evaporation/ak010.mp4"></video>
+</figure>
+<figure>
+<figcaption><strong><i>ak</i> = 0.2</strong><a href="https://raw.githubusercontent.com/npizzo/choppy-cho-gallery/2bcba51d477ccbb69e6848d70faf3cf5f091843a/movies/langmuir-evaporation/ak020.mp4" aria-label="Download parent plus Cho for ak 0.2">Download MP4</a></figcaption>
+<video aria-label="Parent plus Cho and evaporation, ak = 0.2" controls playsinline muted preload="metadata" width="1344" height="756" poster="fine/ak020.jpg" src="https://raw.githubusercontent.com/npizzo/choppy-cho-gallery/2bcba51d477ccbb69e6848d70faf3cf5f091843a/movies/langmuir-evaporation/ak020.mp4"></video>
+</figure>
+</div>
+<div class="tools" hidden>
+<button class="play">Play both</button><button class="jump">View 5 s</button><button class="reset">Restart</button>
+<output aria-live="off">Previews at 5 s</output>
+</div>
+<p class="small">The camera looks downwind. Both surfaces use the same lighting, wave heights at true scale and the same evaporation shading. Blue highlights follow surface slopes. The white overlay shows the source of water vapor. Airborne mist is outside this model.</p>
+<p>At 20 s, adding Cho to the parent raises the surface mean-square slope by <strong>72% for <i>ak</i> = 0.2</strong> and about 1% for <i>ak</i> = 0.1. These are instantaneous differences. The steeper case has rare local ripple slopes above one, so individual sharp peaks warrant caution.</p>
+<details>
+<summary>See the ripples alone at 5 s</summary>
+<div class="pair">
+<figure><figcaption><i>ak = 0.1</i></figcaption><img loading="lazy" width="1344" style="height:auto" height="756" src="fine/ak010_bare.jpg" alt="Wave surface at 5 s without evaporation shading for ak 0.1"></figure>
+<figure><figcaption><i>ak = 0.2</i></figcaption><img loading="lazy" width="1344" style="height:auto" height="756" src="fine/ak020_bare.jpg" alt="Wave surface at 5 s without evaporation shading for ak 0.2"></figure>
+</div>
+</details>
+<details id="weak-wave">
+<summary>Watch the weak-wave case · <i>ak</i> = 0.01</summary>
+<figure>
+<figcaption><strong><i>ak</i> = 0.01</strong><a href="https://raw.githubusercontent.com/npizzo/choppy-cho-gallery/2bcba51d477ccbb69e6848d70faf3cf5f091843a/movies/langmuir-evaporation/ak001.mp4" aria-label="Download parent plus Cho for ak 0.01">Download MP4</a></figcaption>
+<video aria-label="Parent plus Cho and evaporation, ak = 0.01" controls playsinline muted preload="none" width="1344" height="756" poster="fine/ak001.jpg" src="https://raw.githubusercontent.com/npizzo/choppy-cho-gallery/2bcba51d477ccbb69e6848d70faf3cf5f091843a/movies/langmuir-evaporation/ak001.mp4"></video>
+</figure>
+</details>
+<section id="fine-diagnostics">
+<p class="kicker">Fine grid · Three wave steepnesses · Half speed</p>
+<h2>Where the water rises and the dye descends</h2>
+<p>Read from <i>ak</i> = 0.01 to 0.2. Red marks enhanced evaporation in the top row and rising water in the middle row. The bottom row shows a vertical slice of dye across the tank. All three columns use the same color scales.</p>
+<figure>
+<video aria-label="Fine-grid heat flux, upwelling and dye" controls playsinline muted preload="none" width="1600" height="1060" poster="fine/diagnostics.jpg" src="https://raw.githubusercontent.com/npizzo/choppy-cho-gallery/2bcba51d477ccbb69e6848d70faf3cf5f091843a/movies/langmuir-evaporation/diagnostics.mp4"></video>
+<figcaption><span>Wind points up the page. The dye section is enlarged vertically by 1.75×.</span><a href="https://raw.githubusercontent.com/npizzo/choppy-cho-gallery/2bcba51d477ccbb69e6848d70faf3cf5f091843a/movies/langmuir-evaporation/diagnostics.mp4">Download comparison MP4</a></figcaption>
+</figure>
+<p>At 5 s, the spatial standard deviation of latent heat flux is 0.07, 0.99 and 0.52 W/m² in order of increasing steepness. The middle case has stronger contrasts in evaporation even though the steepest case has the roughest surface.</p>
+<p>The parent waves and currents evolved together. The Cho model used 2.4× viscous damping on a 512 × 1024 grid. The replay used saved currents on 65 × 129 × 96 cells. Each surface frame uses the saved parent and Cho elevations at 0.01 s intervals, with evaporation interpolated between 0.02 s snapshots.</p>
+<details open>
+<summary>Water-vapor flux and heat loss</summary>
+<p>The model computes the upward water-vapor mass flux <i>E</i> in kg m⁻² s⁻¹ from the air–water velocity difference and the humidity difference between the saturated water skin and the prescribed air.</p>
+<p><i>E</i> = ρ<sub>a</sub> <i>C</i><sub>E</sub> |<b>U</b><sub>air</sub> − <b>U</b><sub>surface</sub>| [<i>q</i><sub>sat</sub>(<i>T</i><sub>skin</sub>) − <i>q</i><sub>air</sub>]</p>
+<p class="small">The bulk transfer coefficient is 0.00115. Surface velocity is the quasi-Eulerian current in the top cell. The color scale shows the departure of <i>L</i><sub>v</sub><i>E</i> from its spatial mean, with <i>L</i><sub>v</sub> = 2.45 MJ/kg. Water cooling also includes sensible heat. The air stays at 20 °C and 70% relative humidity, so the replay calculates the vapor source at the interface without transporting or condensing that vapor in the air.</p>
+</details>
+
+<p class="small">Vapor mass flux, temperature, heat flux and slope histories (CSV) &nbsp; <a href="fine/ak001.csv">ak = 0.01</a> · <a href="fine/ak010.csv">ak = 0.1</a> · <a href="fine/ak020.csv">ak = 0.2</a></p>
+</section>
+<section id="control">
+<p class="kicker">Original coarse grid · Parent only · 0–30 s at half speed</p>
+<h2>The matched no-wave experiment</h2>
+<p>This separate series includes an exact no-wave control. The finer runs above use a different current grid, so comparing the two sets does not isolate the effect of Cho.</p>
+</section>
 <div class="pair">
 <figure>
 <figcaption><strong><i>ak</i> = 0.1</strong><a href="flux_ak010.mp4" download aria-label="Download surface movie for ak 0.1">Download MP4</a></figcaption>
@@ -60,8 +115,8 @@ footer{padding-bottom:36px}
 </figure>
 </div>
 <div class="tools" hidden>
-<button id="play">Play both</button><button id="jump">View 5 s</button><button id="reset">Restart</button>
-<output id="clock" aria-live="off">Previews at 5 s</output>
+<button class="play">Play both</button><button class="jump">View 5 s</button><button class="reset">Restart</button>
+<output aria-live="off">Previews at 5 s</output>
 </div>
 <p class="small">White shading highlights evaporation above the instantaneous surface average. Blue shading follows the wave slopes. The camera looks downwind across the periodic tank. These views show the surface source of vapor. Visible mist would require a model of airborne liquid droplets.</p>
 <section id="comparison">
@@ -74,54 +129,83 @@ footer{padding-bottom:36px}
 </figure>
 </section>
 <section>
-<h2>How the experiment works</h2>
-<p>The three runs start from the same wind-driven flow with a perturbation scale of 0.05 cm/s. The tank extends 32 cm downwind, 64 cm across and 12 cm deep. The product of wave amplitude and wavenumber, <i>ak</i>, sets the initial steepness. These matched runs omit the Cho ripples.</p>
-<p>Saved currents transport heat through the water. Evaporation cools the surface, which in turn reduces evaporation. Air and water start at 20 °C, with air at 70% relative humidity. The air conditions are prescribed and the cooling cannot change the saved currents. The moving wave surface is reconstructed for display.</p>
+<h2>How the experiments work</h2>
+<p>Both sets of runs start from the same wind-driven flow with a perturbation scale of 0.05 cm/s. The tank extends 32 cm downwind, 64 cm across and 12 cm deep. The product of wave amplitude and wavenumber, <i>ak</i>, sets the initial steepness. The 30 s runs use 33 × 65 × 48 current cells. Only the 20 s runs include Cho.</p>
+<p>Saved currents transport heat through the water. Evaporation cools the surface, which in turn reduces evaporation. Air and water start at 20 °C, with air at 70% relative humidity. The air conditions are prescribed and the cooling cannot change the saved currents. Cho changes the displayed elevation and surface slopes. The thermal calculation uses the mean ocean surface and excludes ripple-scale changes to airflow and evaporation.</p>
 </section>
 </main>
 <footer><a href="../seed-sweep/">Original weak-perturbation runs</a><a href="../weak-fine-cho/">Fine-grid runs with Cho</a><a href="../../">Gallery home ↑</a></footer>
 <script>
-const [a,b]=document.querySelectorAll('.pair video');
-const playButton=document.querySelector('#play'),clock=document.querySelector('#clock');
-const pair=[a,b];
-let linked=false;
-function showTime(){
-  clock.textContent='Model time · '+Math.min(30,a.currentTime/2).toFixed(2)+' s';
+// GitHub's raw endpoint can label MP4s as binary. If native streaming fails,
+// use the same bytes with an explicit media type for browsers that need it.
+for (const v of document.querySelectorAll('video[src^="https:"]')){
+  const original=v.src;
+  let tried=false;
+  async function recover(){
+    if(tried)return;
+    tried=true;
+    const offset=v.currentTime;
+    try{
+      const r=await fetch(original,{credentials:'omit'});
+      if(!r.ok)throw Error();
+      const file=(await r.blob()).slice(0,undefined,'video/mp4');
+      v.src=URL.createObjectURL(file);
+      if(offset)v.currentTime=offset;
+    }catch{
+      const p=document.createElement('p');
+      p.textContent='Video unavailable. Use the MP4 link to open the file.';
+      v.after(p);
+    }
+  }
+  v.addEventListener('error',recover);
+  if(v.error)recover();
 }
-function pause(){
-  linked=false;
-  pair.forEach(v=>v.pause());
-  playButton.textContent='Play both';
-  showTime();
+function linkPair(bar,scale,end){
+  const pair=Array.from(bar.previousElementSibling.querySelectorAll('video'));
+  const [a,b]=pair;
+  const play=bar.querySelector('.play'),clock=bar.querySelector('output');
+  let linked=false;
+  function time(){
+    clock.textContent='Model time · '+Math.min(end,a.currentTime*scale).toFixed(2)+' s';
+  }
+  function pause(){
+    linked=false;
+    for (const v of pair)v.pause();
+    play.textContent='Play both';
+    time();
+  }
+  function go(t){
+    pause();
+    for (const v of pair)v.currentTime=t/scale;
+    time();
+  }
+  function start(){
+    if(a.ended || a.currentTime*scale>=end)go(0);
+    b.currentTime=a.currentTime;
+    b.playbackRate=a.playbackRate;
+    linked=true;
+    play.textContent='Pause both';
+    Promise.all(pair.map(v=>v.play())).catch(()=>{
+      if(linked){pause();clock.textContent='Waiting for video. Press Play both again when ready.'}
+    });
+  }
+  play.onclick=()=>linked?pause():start();
+  bar.querySelector('.jump').onclick=()=>go(5);
+  bar.querySelector('.reset').onclick=()=>{go(0);start()};
+  for(const v of pair){
+    v.onpause=()=>{if(linked && v.paused)pause()};
+    v.onseeking=()=>{if(linked && Math.abs(a.currentTime-b.currentTime)>.08)(v===a?b:a).currentTime=v.currentTime};
+    v.onratechange=()=>{if(linked)(v===a?b:a).playbackRate=v.playbackRate};
+  }
+  a.ontimeupdate=()=>{
+    if(!linked)return;
+    time();
+    if(!a.seeking && !b.seeking && b.readyState>=3 && Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime;
+  };
+  bar.hidden=false;
 }
-function go(t){
-  pause();
-  pair.forEach(v=>v.currentTime=t);
-  showTime();
-}
-function start(){
-  if (a.ended || a.currentTime>=60) go(0);
-  linked=true;
-  b.currentTime=a.currentTime;
-  b.playbackRate=a.playbackRate;
-  playButton.textContent='Pause both';
-  Promise.all(pair.map(v=>v.play())).catch(()=>{
-    if(linked){pause();clock.textContent='Use the controls on each video to play separately.'}
-  });
-}
-playButton.onclick=()=>linked?pause():start();
-document.querySelector('#jump').onclick=()=>go(10);
-document.querySelector('#reset').onclick=()=>{go(0);start()};
-for(const v of pair){
-  v.onpause=()=>{if(linked && v.paused)pause()};
-  v.onseeking=()=>{if(linked && Math.abs(a.currentTime-b.currentTime)>.08)(v===a?b:a).currentTime=v.currentTime};
-  v.onratechange=()=>{if(linked)(v===a?b:a).playbackRate=v.playbackRate};
-}
-a.ontimeupdate=()=>{
-  if(!linked)return;
-  showTime();
-  if(!a.seeking && !b.seeking && b.readyState>=3 && Math.abs(b.currentTime-a.currentTime)>.12)b.currentTime=a.currentTime;
-};
-document.querySelector('.tools').hidden=false;
+const groups=document.querySelectorAll('.tools');
+linkPair(groups[0],.25,20);
+linkPair(groups[1],.5,30);
 </script>
 </body></html>
